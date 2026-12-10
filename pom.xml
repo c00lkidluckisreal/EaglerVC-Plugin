@@ -1,5 +1,4 @@
-<project xmlns="http://apache.org" xmlns:xsi="http://w3.org"
-         xsi:schemaLocation="http://apache.org http://apache.org">
+<project>
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.yourname</groupId>
     <artifactId>EaglerVC</artifactId>
@@ -23,7 +22,12 @@
             <artifactId>spigot-api</artifactId>
             <version>1.8.8-R0.1-SNAPSHOT</version>
             <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>net.md-5</groupId>
+                    <artifactId>bungeecord-chat</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
     </dependencies>
 </project>
-
