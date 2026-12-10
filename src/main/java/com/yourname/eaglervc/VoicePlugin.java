@@ -1,8 +1,6 @@
 package com.yourname.eaglervc;
 
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import org.bukkit.ChatColor;
+import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -16,6 +14,7 @@ import java.util.Set;
 
 public class VoicePlugin extends JavaPlugin implements Listener {
 
+    // PASTE YOUR GITHUB PAGES URL HERE (keep the trailing slash!)
     private static final String WEB_CLIENT_URL = "PASTE_YOUR_GITHUB_PAGES_LINK_HERE";
     private final Set<String> activeVoiceUsers = new HashSet<>();
 
@@ -38,10 +37,8 @@ public class VoicePlugin extends JavaPlugin implements Listener {
         String onlineList = String.join(",", activeVoiceUsers);
         String fullUrl = WEB_CLIENT_URL + "?user=" + username + "&online=" + onlineList;
 
-        TextComponent message = new TextComponent(ChatColor.GREEN + "" + ChatColor.BOLD + "[CLICK HERE] " + ChatColor.YELLOW + "to join the Server Voice Chat!");
-        message.setClickEvent(new ClickEvent(ClickEvent.Action.OPEN_URL, fullUrl));
-
-        player.spigot().sendMessage(message);
+        String tellraw = "tellraw " + username + " [\"\",{\"text\":\"[CLICK HERE] \",\"color\":\"green\",\"bold\":true,\"clickEvent\":{\"action\":\"open_url\",\"value\":\"" + fullUrl + "\"}},{\"text\":\"to join the Server Voice Chat!\",\"color\":\"yellow\",\"clickEvent\":{\"action\":\"open_url\",\"value\":\"" + fullUrl + "\"}}]";
+        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), tellraw);
         return true;
     }
 
