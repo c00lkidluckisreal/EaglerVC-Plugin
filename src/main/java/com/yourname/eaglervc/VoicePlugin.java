@@ -15,7 +15,7 @@ import java.util.Set;
 public class VoicePlugin extends JavaPlugin implements Listener {
 
     // PASTE YOUR GITHUB PAGES URL HERE (keep the trailing slash!)
-    private static final String WEB_CLIENT_URL = "PASTE_YOUR_GITHUB_PAGES_LINK_HERE";
+    private static final String WEB_CLIENT_URL = "https://c00lkidluckisreal.github.io/eagler-vc/";
     private final Set<String> activeVoiceUsers = new HashSet<>();
 
     @Override
