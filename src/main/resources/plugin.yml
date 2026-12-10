@@ -1,0 +1,7 @@
+name: EaglerVC
+version: 1.0
+main: com.yourname.eaglervc.VoicePlugin
+commands:
+  vc:
+    description: Opens the server voice chat link
+    usage: /vc
